@@ -11,7 +11,7 @@ This GitHub Pages site keeps the vendored Minimal Light theme, its original lice
 | Education | `_data/education.yml` | Add entries with `name`, `role`, `location`, `dates`, optional `url`, `logo`, and `details`. |
 | Industry experience | `_data/experience.yml` | Group consecutive periods under a company using a `positions` list, newest first. Each position has `role`, `location`, `dates`, and optional `details`. These render with a vertical connector. Flat entries still work. |
 | News | `_data/news.yml` | Replace `[]` with dated entries. Dates are quoted ISO strings; rendering sorts newest first. |
-| Publications | `_data/publications.yml` | Add verified papers under `main:`. The two current papers include owner-supplied PDFs, actual paper figures, publisher links, and local BibTeX files. |
+| Publications | `_data/publications.yml` | Add verified papers under `main:`. The two current papers include figures, publisher links, and local BibTeX files. |
 
 Education and experience share `_includes/career-list.html`. Logos fit a shared 48×28px slot without distortion, leaving room for the wide Viettel wordmark. The supplied transparent logos are stored unchanged in `assets/img/logos/uit.png` and `assets/img/logos/viettel.png`; set logo paths in the corresponding YAML files. An empty logo field renders a clearly marked TODO. `details` is a YAML list of short Markdown strings, for example responsibilities or academic details you have verified.
 
@@ -84,7 +84,7 @@ New files:
 - `_includes/career-list.html` and `_includes/news.html`: shared career entries and reverse-chronological news.
 - `_sass/academic.scss`: compact additions for typography, career entries, sidebar spacing, and keyboard focus.
 
-The current publication assets are `assets/files/soict2025.pdf`, `assets/files/vbs2026.pdf`, `assets/files/fusurge.bib`, `assets/files/fusionista2.bib`, and the corresponding figure crops in `assets/img/publications/`. PDF files are unchanged copies of the supplied manuscripts. Titles and author order follow publisher metadata. The BibTeX files are unmodified downloads from Springer's official .BIB exports. The publisher lists Fusurge as SOICT 2025, first online September 2, 2026, with a 2027 print/citation year; the page retains the venue label and its BibTeX uses 2027. Fusionista2.0's published record lists 12 authors, while the supplied manuscript includes an additional author. The BibTeX uses the published author list.
+The current publication assets are `assets/files/fusurge.bib`, `assets/files/fusionista2.bib`, and the corresponding figure crops in `assets/img/publications/`. The publication entries link to their official Springer chapters. Titles and author order follow publisher metadata. The BibTeX files are unmodified downloads from Springer's official .BIB exports. The publisher lists Fusurge as SOICT 2025, first online September 2, 2026, with a 2027 print/citation year; the page retains the venue label and its BibTeX uses 2027. Fusionista2.0's published record lists 12 authors, while the supplied manuscript includes an additional author. The BibTeX uses the published author list.
 
 BibTeX download sources: [Fusurge](https://citation-needed.springer.com/v2/references/10.1007/978-981-92-2590-3_37?flavour=citation&format=bibtex) and [Fusionista2.0](https://citation-needed.springer.com/v2/references/10.1007/978-981-95-6963-2_17?flavour=citation&format=bibtex). Refresh the local `.bib` files directly from these exports instead of reconstructing the fields manually.
 

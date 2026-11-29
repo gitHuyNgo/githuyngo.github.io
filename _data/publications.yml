@@ -2,7 +2,7 @@
 # Venue labels retain conference years. Fusurge was first online 2026-09-02,
 # while Springer uses 2027 for its print/BibTeX citation year.
 # Fusionista2.0 has 12 published authors; the supplied manuscript has 13.
-# PDF links are the owner-supplied manuscripts. BibTeX files are unmodified Springer .BIB exports.
+# BibTeX files are unmodified Springer .BIB exports.
 # Other supported fields: year (four digits), code, dataset, page (project), notes, others (trusted HTML).
 # conference_short is the badge: use a short venue/track name without a year.
 # Keep the displayed event year in `year`, separate from the venue name.
@@ -20,7 +20,6 @@ main:
   conference_short: SOICT
   status: published
   publisher: https://link.springer.com/chapter/10.1007/978-981-92-2590-3_37
-  pdf: /assets/files/soict2025.pdf
   bibtex: /assets/files/fusurge.bib
   image: /assets/img/publications/fusurge.png
   image_alt: Fusurge system architecture and retrieval interface
@@ -44,7 +43,6 @@ main:
   conference_short: VBS
   status: published
   publisher: https://link.springer.com/chapter/10.1007/978-981-95-6963-2_17
-  pdf: /assets/files/vbs2026.pdf
   bibtex: /assets/files/fusionista2.bib
   image: /assets/img/publications/fusionista2.png
   image_alt: Fusionista2.0 indexing and search architecture
