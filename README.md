@@ -6,7 +6,7 @@ This GitHub Pages site keeps the vendored Minimal Light theme, its original lice
 
 | Content | File | How to update |
 | --- | --- | --- |
-| Name, position, affiliation, email, social links, portrait | `_config.yml` | Fill in the real values. Empty Scholar/CV links leave visible non-clickable icons; other empty links are hidden. `avatar` takes a local asset path; add descriptive `avatar_alt` text. |
+| Name, position, affiliation, email, social links, portrait | `_config.yml` | Add your real profile and CV links. An empty `cv_link` leaves the Download CV button disabled. Add optional `orcid`, `dblp`, and `openreview` links for the research sidebar. Set the displayed city in `profile_location` in `index.md`. |
 | Biography and research interests | `index.md` | Edit Markdown; inline links are supported. |
 | Education | `_data/education.yml` | Add entries with `name`, `role`, `location`, `dates`, optional `url`, `logo`, and `details`. |
 | Industry experience | `_data/experience.yml` | Group consecutive periods under a company using a `positions` list, newest first. Each position has `role`, `location`, `dates`, and optional `details`. These render with a vertical connector. Flat entries still work. |
@@ -22,7 +22,7 @@ To add a news entry, replace the empty list in `_data/news.yml` with:
   text: "Your verified update, optionally with a [link](https://example.com)."
 ```
 
-Publications retain the original Minimal Light keys: `title`, `authors`, `conference`, `conference_short`, `image`, `pdf`, `code`, `page`, `bibtex`, `notes`, and `others`. The additional `publisher` field links to the official chapter and takes priority as the paper-title link. Optional `year` can be supplied separately if it is not already in `conference`; `image_alt` describes a thumbnail. Authors and conference fields still accept trusted HTML (such as `<strong>` for your name). Papers without thumbnails use the full text width, and titles without PDF/project URLs render as plain text. Use real URLs or paths to files you have added. Do not uncomment or restore the starter's example papers as your own.
+Publications retain the original Minimal Light keys: `title`, `authors`, `conference`, `conference_short`, `image`, `pdf`, `code`, `page`, `bibtex`, `notes`, and `others`. Titles are plain text. The `pdf` field provides the **Paper** link and `publisher` provides a separate link to the official chapter. Optional `year` can be supplied separately if it is not already in `conference`; `image_alt` describes a thumbnail. Authors and conference fields still accept trusted HTML (such as `<strong>` for your name). Papers without thumbnails use the full text width. Use real URLs or paths to files you have added. Do not uncomment or restore the starter's example papers as your own.
 
 ## Local preview and build
 
@@ -51,17 +51,17 @@ The page uses the light base stylesheet plus the color variables and button styl
 
 The footer replaces the theme credit with `Last updated: Month Year`. No date is hardcoded: `assets/js/site-details.js` reads the committer timestamp through GitHub's public commits API. On GitHub Pages, `site.github.build_revision` pins the date to the deployed commit; local previews query the latest pushed commit (`HEAD`). The timestamp is formatted in the Asia/Ho_Chi_Minh timezone. Saving files locally or making an unpushed commit does not change the displayed date. If JavaScript is disabled or GitHub is unavailable/rate-limited, the footer provides a commit-history link instead of an invented date. Set `repository` and `show_last_updated` in `_config.yml` to configure this feature.
 
-A compact GitHub contribution calendar appears beneath the sidebar's social icons. It uses [GitHub Chart API](https://github.com/2016rshah/githubchart-api) with the theme's navy color, preserves readable square sizes, and scrolls horizontally through the past year, initially showing the latest months. Configure `github_username` and `show_github_contributions` in `_config.yml`. The calendar updates through the hosted chart service; if the image cannot load, its caption still links to the GitHub profile. No access tokens or additional gems are needed.
+A compact GitHub contribution calendar appears beneath the CV button. It renders the latest six months of daily data from the [GitHub Contributions API](https://github.com/grubersjoe/github-contributions-api) and fits the available sidebar width. Configure `github_username` and `show_github_contributions` in `_config.yml`. The heading links to the GitHub profile if the service is unavailable.
 
 Theme credit remains in this README and the original `LICENSE` is retained.
 
 ## Design and remaining content
 
-The system sans-serif stack follows [Jiazhen Liu's site](https://jiazhen-code.github.io/about.me/): its body declares 18px, but the visible wrapper computes to 16px/24px. This site reproduces that effective content size in `_sass/academic.scss` while retaining Minimal Light's 960px wrapper, 232px fixed desktop sidebar, 650px content column, navy headings, and mobile stacking. [Kien T. Pham's site](https://tkpham3105.github.io/) inspired the compact logo/text alignment, without copying personal content. Light mode is the default, including when the device prefers dark mode. The moon/sun button in the top-right corner lets visitors choose dark mode explicitly.
+The system sans-serif stack follows [Jiazhen Liu's site](https://jiazhen-code.github.io/about.me/): its body declares 18px, but the visible wrapper computes to 16px/24px. This site uses that content size in `_sass/academic.scss`, with a wrapper up to 1140px wide, a fixed 232px desktop sidebar, and stacked sections on mobile. [Kien T. Pham's site](https://tkpham3105.github.io/) inspired the compact logo/text alignment, without copying personal content. Light mode is the default, including when the device prefers dark mode. The moon/sun button in the top-right corner lets visitors choose dark mode explicitly.
 
 TODOs requiring real information:
 
-- Optional favicon and a real CV file/path. The portrait, email, Scholar, and LinkedIn are configured; the CV icon remains visible while its URL is empty.
+- Optional favicon and a real CV file/path. The portrait, email, Scholar, and LinkedIn are configured. The CV button shows “CV coming soon” while its URL is empty.
 - Optional Viettel Networks Corporation website URL.
 - Optional concise internship responsibilities and academic details.
 - Verified news when available, plus any future publications and optional code/project links.

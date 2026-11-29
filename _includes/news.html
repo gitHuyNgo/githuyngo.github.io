@@ -1,10 +1,26 @@
-{% if site.data.news.size > 0 %}
-<ul class="news-list">
-  {% assign news = site.data.news | sort: "date" | reverse %}
-  {% for item in news %}
-  <li><time datetime="{{ item.date | escape }}">[{{ item.date | date: "%b. %Y" }}]</time> {{ item.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>
+{% assign news = site.data.news | sort: 'date' | reverse %}
+{% assign visible_news = '' | split: ',' %}
+{% for item in news %}
+  {% if item.publication %}
+    {% assign paper = include.publications | where: 'id', item.publication | first %}
+    {% unless paper %}{% continue %}{% endunless %}
+  {% endif %}
+  {% assign visible_news = visible_news | push: item %}
+{% endfor %}
+{% assign recent_news_limit = 5 %}
+{% if visible_news.size > 0 %}
+<ul class="news-list" id="news-timeline" role="list">
+  {% for item in visible_news %}
+  {% assign news_date = item.date %}
+  <li{% if forloop.index > recent_news_limit %} data-older-news{% endif %}>
+    {% if news_date and news_date != '' %}<time datetime="{{ news_date | date: '%Y-%m' }}">{{ news_date | date: '%b %Y' }}</time>{% endif %}
+    <div class="news-copy">{{ item.text | markdownify }}</div>
+  </li>
   {% endfor %}
 </ul>
+{% if visible_news.size > recent_news_limit %}
+<button class="news-toggle" type="button" aria-controls="news-timeline" aria-expanded="false" hidden>Show more</button>
+{% endif %}
 {% else %}
 <p class="empty-state">No news to share yet.</p>
 {% endif %}

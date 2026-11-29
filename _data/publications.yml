@@ -3,26 +3,46 @@
 # while Springer uses 2027 for its print/BibTeX citation year.
 # Fusionista2.0 has 12 published authors; the supplied manuscript has 13.
 # PDF links are the owner-supplied manuscripts. BibTeX files are unmodified Springer .BIB exports.
-# Other supported fields: year, code, page (project), notes, others (trusted HTML).
+# Other supported fields: year (four digits), code, dataset, page (project), notes, others (trusted HTML).
 # conference_short is the badge: use a short venue/track name without a year.
 # Keep the displayed event year in `year`, separate from the venue name.
+# Set `status` to `accepted` or `published` to display a badge beside the links.
+# Use `author_list` with one name per line for long author lists, in publication order.
+# Use <sup>*</sup> after each confirmed equal contributor's name.
+# Set author_role to first-author, co-first-author, or co-author for the homepage filter.
+# Omit it if unconfirmed; the publication will appear under All publications.
 main:
 - title: 'Fusurge: An Accelerated Query-Driven System for Multimodal Information Retrieval'
   authors: Phu Truong Thien, <strong>Huy Gia Ngo</strong>, Tan Nhat Nguyen, Thuy T. N. Nguyen, Dat Tien Nguyen, Huy M. Le
+  author_role: co-author
   conference: Information and Communication Technology <strong>(SOICT)</strong>
   year: 2025
   conference_short: SOICT
+  status: published
   publisher: https://link.springer.com/chapter/10.1007/978-981-92-2590-3_37
   pdf: /assets/files/soict2025.pdf
   bibtex: /assets/files/fusurge.bib
   image: /assets/img/publications/fusurge.png
   image_alt: Fusurge system architecture and retrieval interface
 - title: 'Fusionista2.0: Efficiency Retrieval System for Large-Scale Datasets'
-  authors: Huy M. Le, Dat Tien Nguyen, Phuc Binh Nguyen, Gia Bao Le Tran, Phu Truong Thien, Cuong Dinh, Minh Nguyen, Nga Nguyen,
-    Thuy T. N. Nguyen, <strong>Huy Gia Ngo</strong>, Tan Nhat Nguyen, Binh T. Nguyen
+  author_role: co-author
+  author_list:
+    - Huy M. Le
+    - Dat Tien Nguyen
+    - Phuc Binh Nguyen
+    - Gia Bao Le Tran
+    - Phu Truong Thien
+    - Cuong Dinh
+    - Minh Nguyen
+    - Nga Nguyen
+    - Thuy T. N. Nguyen
+    - <strong>Huy Gia Ngo</strong>
+    - Tan Nhat Nguyen
+    - Binh T. Nguyen
   conference: Video Browser Showdown <strong>(VBS)</strong> at MMM
   year: 2026
   conference_short: VBS
+  status: published
   publisher: https://link.springer.com/chapter/10.1007/978-981-95-6963-2_17
   pdf: /assets/files/vbs2026.pdf
   bibtex: /assets/files/fusionista2.bib

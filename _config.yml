@@ -14,11 +14,14 @@ lang: en
 description: Huy Gia Ngo is an undergraduate Computer Science student at UIT, VNU-HCM, interested in Computer Vision, Vision-Language Models, Multimodal Learning, and Information Retrieval.
 keywords: Computer Vision, Vision-Language Models, Multimodal Learning, Information Retrieval
 
-# Scholar and CV remain visible as non-clickable icons until real links are added.
+# The CV download becomes available when cv_link points to your file.
 github_link: https://github.com/gitHuyNgo
 github_username: gitHuyNgo
 show_github_contributions: true
 google_scholar: https://scholar.google.com/citations?user=dMAjjRsAAAAJ
+orcid: https://orcid.org/0009-0004-6951-9836
+dblp: https://dblp.org/pid/422/7040
+openreview: "https://openreview.net/profile?id=%7EHuy_Gia_Ngo1"
 linkedin: https://www.linkedin.com/in/huyngo06/
 cv_link: "" # e.g. /assets/files/cv.pdf after adding your real document.
 

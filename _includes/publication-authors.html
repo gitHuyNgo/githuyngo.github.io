@@ -1,0 +1,28 @@
+{% assign authors = include.paper.author_list %}
+<div class="author">
+  {% if authors.size > 8 %}
+    {% assign first_authors = authors | slice: 0, 3 %}
+    {% assign hidden_count = authors.size | minus: first_authors.size %}
+    {% assign owner_name = site.title | strip | downcase %}
+    {% assign displayed_names = first_authors | join: ', ' %}
+    {% for author in authors %}
+      {% assign name = author | remove: '<sup>*</sup>' | strip_html | strip | downcase %}
+      {% if name == owner_name %}
+        {% if forloop.index > 3 %}
+          {% assign separator = ', ' %}
+          {% if forloop.index > 4 %}{% assign separator = ', …, ' %}{% endif %}
+          {% assign displayed_names = displayed_names | append: separator | append: author %}
+          {% assign hidden_count = hidden_count | minus: 1 %}
+        {% endif %}
+        {% break %}
+      {% endif %}
+    {% endfor %}
+    <span id="publication-authors-{{ include.index }}" class="author-full">{{ authors | join: ', ' }}</span>
+    <span class="author-summary" hidden>{{ displayed_names }}</span>
+    <span class="author-disclosure" hidden><span aria-hidden="true">· </span><button class="author-toggle" type="button" aria-expanded="true" aria-controls="publication-authors-{{ include.index }}">+{{ hidden_count }} authors</button></span>
+  {% elsif authors %}
+    {{ authors | join: ', ' }}
+  {% else %}
+    {{ include.paper.authors }}
+  {% endif %}
+</div>
