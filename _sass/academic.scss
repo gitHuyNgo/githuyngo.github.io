@@ -253,6 +253,14 @@ main a:hover, .profile-email a:hover {
 .github-contributions { max-width: 280px; margin: 24px auto 0; text-align: left; }
 .github-contributions figcaption { margin-bottom: 8px; font-size: 14px; font-weight: 500; }
 .github-contributions figcaption a { color: var(--heading-color, #043361); }
+.github-calendar {
+  --contribution-low: #5f88b1;
+  --contribution-high: #002d5a;
+}
+:root[data-theme="dark"] .github-calendar {
+  --contribution-low: #5885b2;
+  --contribution-high: #d4e8ff;
+}
 .github-calendar:not([hidden]) {
   display: grid;
   grid-template-columns: repeat(var(--contribution-weeks), minmax(0, 1fr));
@@ -264,10 +272,10 @@ main a:hover, .profile-email a:hover {
   border-radius: 1px;
   background: color-mix(in srgb, var(--heading-color) 10%, var(--profile-card-background));
 }
-.github-calendar [data-level="1"] { background: color-mix(in srgb, var(--heading-color) 30%, var(--profile-card-background)); }
-.github-calendar [data-level="2"] { background: color-mix(in srgb, var(--heading-color) 55%, var(--profile-card-background)); }
-.github-calendar [data-level="3"] { background: color-mix(in srgb, var(--heading-color) 80%, var(--profile-card-background)); }
-.github-calendar [data-level="4"] { background: var(--heading-color, #043361); }
+.github-calendar [data-level="1"] { background: var(--contribution-low); }
+.github-calendar [data-level="2"] { background: color-mix(in srgb, var(--contribution-low) 65%, var(--contribution-high)); }
+.github-calendar [data-level="3"] { background: color-mix(in srgb, var(--contribution-low) 30%, var(--contribution-high)); }
+.github-calendar [data-level="4"] { background: var(--contribution-high); }
 .github-calendar-hint { margin: 8px 0 0; font-size: 12px; color: var(--muted-color, #666); }
 .section-sidebar { display: none; }
 
