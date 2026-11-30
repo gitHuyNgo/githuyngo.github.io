@@ -21,6 +21,7 @@
       heading: document.getElementById(link.hash.slice(1))
     })).filter(section => section.heading);
     let currentLink;
+    let selectedSection;
 
     const updateCurrentSection = () => {
       if (!sections.length || !sectionNav.offsetWidth) return;
@@ -31,9 +32,11 @@
         current = section;
       }
       if (scrollLimit > 0 && window.scrollY >= scrollLimit - 1) {
-        const destination = sections.find(section => section.link.hash === location.hash);
+        const destination = selectedSection ?? sections.find(section => section.link.hash === location.hash);
         const targetTop = destination?.heading.getBoundingClientRect().top;
         current = targetTop >= 0 && targetTop < window.innerHeight ? destination : sections.at(-1);
+      } else {
+        selectedSection = undefined;
       }
       if (current.link === currentLink) return;
       currentLink?.removeAttribute('aria-current');
@@ -41,10 +44,25 @@
       currentLink.setAttribute('aria-current', 'location');
     };
 
+    for (const section of sections) {
+      section.link.addEventListener('click', event => {
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        selectedSection = section;
+        section.heading.tabIndex = -1;
+        section.heading.focus({ preventScroll: true });
+        section.heading.scrollIntoView({ block: 'start' });
+        updateCurrentSection();
+      });
+    }
+
     updateCurrentSection();
     window.addEventListener('scroll', updateCurrentSection, { passive: true });
     window.addEventListener('resize', updateCurrentSection);
-    window.addEventListener('hashchange', updateCurrentSection);
+    window.addEventListener('hashchange', () => {
+      selectedSection = undefined;
+      updateCurrentSection();
+    });
   }
 
   const filters = document.querySelector('.publication-filters');
