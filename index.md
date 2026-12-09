@@ -4,8 +4,11 @@ profile_location: Ho Chi Minh City, Vietnam
 ---
 
 ## About Me
+I am a third-year Computer Science undergraduate at the [VNU-HCM University of Information Technology](https://www.uit.edu.vn/).
 
-I am an undergraduate Computer Science student at the [VNU-HCM University of Information Technology](https://www.uit.edu.vn/). My research interests lie in computer vision, vision-language models, multimodal learning, and information retrieval. I am also an AI Engineer intern at Viettel Networks Corporation.
+My research interests lie at the intersection of computer vision, multimodal learning, and information retrieval, with a particular focus on the perception, reasoning, grounding, and reliability of vision-language models (VLMs). I am interested in understanding the limitations of these models and exploring approaches toward more reliable multimodal intelligence.
+
+Previously, I worked as an AI Engineer Intern at Viettel Networks Corporation.
 
 <!-- TODO: add verified laboratory, supervisor, or research project links if applicable. -->
 
@@ -29,7 +32,10 @@ I am an undergraduate Computer Science student at the [VNU-HCM University of Inf
   </li>
 </ul>
 
-{% assign visible_publications = site.data.publications.main | where_exp: 'paper', 'paper.draft != true' %}
+{% assign visible_publications = site.data.publications.main %}
+{% unless site.show_drafts %}
+  {% assign visible_publications = visible_publications | where_exp: 'paper', 'paper.draft != true' %}
+{% endunless %}
 
 ## News
 
@@ -39,7 +45,12 @@ I am an undergraduate Computer Science student at the [VNU-HCM University of Inf
 
 ## Education
 
-{% include career-list.html entries=site.data.education %}
+{% assign education_entries = site.data.education %}
+{% if site.show_drafts and site.preview_education %}
+  {% assign education_entries = site.preview_education %}
+  <p class="empty-state">Hypothetical timeline · Local preview</p>
+{% endif %}
+{% include career-list.html entries=education_entries %}
 
 ## Industry Experience
 
