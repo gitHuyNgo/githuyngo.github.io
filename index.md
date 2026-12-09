@@ -18,12 +18,12 @@ Previously, I worked as an AI Engineer Intern at Viettel Networks Corporation.
   <li>
     <i class="fa-solid fa-eye" aria-hidden="true"></i>
     <h3>Computer Vision</h3>
-    <p>Visual grounding, image understanding, and fine-grained perception.</p>
+    <p>Visual grounding, image understanding, and fine-grained visual perception.</p>
   </li>
   <li>
     <i class="fa-solid fa-brain" aria-hidden="true"></i>
     <h3>Vision-Language Models</h3>
-    <p>Multimodal reasoning, reliability, and premise understanding.</p>
+    <p>Visual reasoning, multimodal understanding, and model reliability.</p>
   </li>
   <li>
     <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
